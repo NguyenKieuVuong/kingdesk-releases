@@ -1,0 +1,45 @@
+# Changelog — KingDesk
+
+## [Version 0.2.0] - 2026-12-17: Chuột ảo, điều khiển cảm ứng và khôi phục kết nối
+
+### Thay đổi
+
+- Web Controller có chuột ảo, phóng to cục bộ, bàn phím cảm ứng, chế độ Chỉ xem, chọn màn hình được cấp quyền và chỉ số đường truyền. Khi điều khiển, trình duyệt gửi vị trí cuối trước thao tác chuột.
+- Desktop và Web thử kết nối lại có giới hạn khi phiên xem hoặc điều khiển bị gián đoạn. Desktop cải thiện phát hiện nét mảnh, giữ cập nhật hình khi nghẽn và cho phép điều tiết FPS.
+- Truyền tệp có tốc độ, thời gian còn lại và hàng chờ trong bộ nhớ. Mỗi tệp vẫn cần một phiên và xác nhận riêng.
+- Trên Windows, chế độ đồ họa tự động chọn DirectX 12 trong phiên Remote Desktop và OpenGL tại màn hình vật lý. Khi khởi tạo giao diện bị lỗi, có thể thử đổi chế độ theo hướng dẫn trong [README](https://github.com/NguyenKieuVuong/kingdesk-releases/blob/v0.2.0/README.md).
+
+### Hướng dẫn cập nhật
+
+1. Tải `checksums.txt` và gói cần dùng cùng phiên bản. Chạy `Get-FileHash .\kingdesk-setup-0.2.0.msi -Algorithm SHA256` hoặc `Get-FileHash .\kingdesk-webapp-0.2.0.zip -Algorithm SHA256` trong PowerShell. Đối chiếu với dòng đúng tên tệp. Dừng nếu sai mã băm. `CHANGELOG.md` lưu lịch sử cập nhật.
+2. Windows x64 — Đóng hẳn KingDesk ở khay hệ thống, chạy MSI rồi mở lại từ Start. MSI gồm Desktop, server và Web. MSI và EXE bên trong chưa ký số, Windows có thể cảnh báo. Bản này không phát hành EXE rời. Người tự build có thể chạy trực tiếp `target\release\kingdesk.exe`.
+3. Web/VPS — ZIP chỉ chứa giao diện web. Giải nén vào thư mục mới, trỏ `--web-dir` đến đó và giữ bản cũ để quay lui. Cập nhật cả Desktop chia sẻ và Web để dùng đầy đủ tính năng. Quản trị viên dùng gói riêng khi cần thay máy chủ VPS. Khởi động lại server sẽ ngắt phiên đang mở.
+4. Giới hạn — Chuột ảo đạt 25/25 ca trên MuMu Android 15 với Chromium 110 và máy đích mô phỏng. Chưa xác nhận cảm ứng trên điện thoại Android và iPhone thật, nâng cấp MSI trực tiếp hoặc hoạt động khi ngắt RDP. Đường truyền hiện dùng JPEG qua WebSocket.
+
+## [Version 0.1.0] - 2026-12-10: KingDesk Desktop, máy chủ chuyển tiếp và Web Controller
+
+### Thay đổi
+
+- Bản đầu tiên hỗ trợ chia sẻ màn hình và điều khiển từ Desktop hoặc trình duyệt. Dữ liệu phiên được mã hóa đầu cuối. Một tiến trình Rust phục vụ cả giao diện web, API và WebSocket.
+- Ngày 12/12, sửa lỗi giữ nút chuột khi kéo ra ngoài màn hình điều khiển và lỗi kẹt phím khi chuyển ô nhập, đổi cửa sổ hoặc rời trang. Hai phím Shift có thể được nhấn và nhả độc lập.
+- Ngày 13/12, đóng gói MSI Windows x64 kèm Desktop, server và giao diện web. Cả 9 tệp web trong ZIP riêng khớp với gói VPS.
+- Tách kho mã nguồn và [kho phát hành](https://github.com/NguyenKieuVuong/kingdesk-releases/releases). Bước tăng phiên bản và bước phát hành đều kiểm tra ghi chú thay đổi và hướng dẫn cập nhật. GitHub Release Notes lấy đúng nội dung của từng phiên bản.
+
+### Hướng dẫn cập nhật
+
+1. **Windows x64** — Đối chiếu `Get-FileHash .\kingdesk-setup-0.1.0.msi -Algorithm SHA256` với `checksums.txt` cùng bản. Nếu khớp và nguồn tin cậy, đóng KingDesk rồi chạy MSI. Kiểm tra lại mã băm khi thay một bản thử có cùng số 0.1.0.
+2. **Web Controller** — Kiểm tra SHA-256 của ZIP web, giải nén vào thư mục mới và trỏ `--web-dir` đến đó. Giữ bản cũ để có thể quay lui.
+3. **VPS Windows** — Dùng gói bàn giao riêng. Kiểm tra health, JS, CSS và WebSocket trên loopback trước khi chuyển hostname. Theo [hướng dẫn Cloudflare](https://github.com/NguyenKieuVuong/kingdesk/blob/master/deploy/windows-server/CLOUDFLARE.md), gói mới dùng cổng 9091.
+
+### Các tệp build ngày 13/12/2026
+
+| Tệp | SHA-256 |
+|---|---|
+| `kingdesk-setup-0.1.0.msi` | `201c9c36571b78a95448f77e963b8b663748d4c35bb31e5ae358ec99eb039964` |
+| `kingdesk-webapp-0.1.0.zip` | `c4cc2d437dd1a08b545293087fd3237993629217f34c57abb87f86f7b0d23ed1` |
+
+Khi tải từ GitHub Releases, dùng `checksums.txt` và `CHANGELOG.md` đính kèm đúng phiên bản. Các mã trên chỉ dùng cho hai tệp build ghi trong bảng.
+
+### Giới hạn đã biết
+
+MSI chưa ký số. Việc nâng cấp trên máy Windows thật và kết nối qua VPS công khai vẫn cần kiểm chứng. Khởi động lại máy chủ sẽ ngắt các phiên đang mở.
