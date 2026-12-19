@@ -10,13 +10,13 @@ Các đường dẫn dưới đây nằm trên máy đóng gói. Khi có bản c
 
 | Nhu cầu | Tệp (theo `-OutDir`, mặc định `dist/`) | Tình trạng ký số & nội dung |
 |---|---|---|
-| Cài ứng dụng trên Windows x64 (MSI) | `<OutDir>/kingdesk-setup-0.2.0.msi` (mặc định `dist/kingdesk-setup-0.2.0.msi`) | Gồm Desktop, server, `webapp/`, `LICENSE` và lối tắt Start Menu (`C:\Program Files\KingDesk`). Bản build mặc định và trên GitHub Actions là preview **chưa ký số**. Chỉ bản build kèm `-Sign` mới được ký Authenticode SHA-256 + RFC 3161. |
-| Chạy Desktop trực tiếp (EXE đã ký rời) | `<OutDir>/kingdesk-0.2.0-windows-x64.exe` (ví dụ `dist/signed/kingdesk-0.2.0-windows-x64.exe`) | Chỉ tạo khi build với `-Sign`. Bản sao đã ký từ thư mục staging, có SHA-256 trong `<OutDir>/checksums.txt`, chạy trực tiếp không tạo lối tắt. |
+| Cài ứng dụng trên Windows x64 (MSI) | `<OutDir>/kingdesk-setup-0.2.1.msi` (mặc định `dist/kingdesk-setup-0.2.1.msi`) | Gồm Desktop, server, `webapp/`, `LICENSE` cùng lối tắt trong Start Menu và trên Desktop dùng chung (`C:\Program Files\KingDesk`). Bản build mặc định và trên GitHub Actions là preview **chưa ký số**. Chỉ bản build kèm `-Sign` mới được ký Authenticode SHA-256 + RFC 3161. |
+| Chạy Desktop trực tiếp (EXE đã ký rời) | `<OutDir>/kingdesk-0.2.1-windows-x64.exe` (ví dụ `dist/signed/kingdesk-0.2.1-windows-x64.exe`) | Chỉ tạo khi build với `-Sign`. Bản sao đã ký từ thư mục staging, có SHA-256 trong `<OutDir>/checksums.txt`, chạy trực tiếp không tạo lối tắt. |
 | Chạy Desktop từ máy build | `target/release/kingdesk.exe` | Chạy trực tiếp, không tạo lối tắt. Script đóng gói giữ nguyên bản biên dịch tại `target/release` và không ký tại đó. |
-| Cập nhật riêng giao diện web | `dist/kingdesk-webapp-0.2.0.zip` | HTML, JS, CSS và hình ảnh. Cần máy chủ để phục vụ giao diện và kết nối. |
+| Cập nhật riêng giao diện web | `dist/kingdesk-webapp-0.2.1.zip` | HTML, JS, CSS và hình ảnh. Cần máy chủ để phục vụ giao diện và kết nối. |
 | Bàn giao cho quản trị viên VPS Windows x64 | `dist/hermes-*/KingDesk-Hermes-VPS-*.zip` | Gói riêng chứa hướng dẫn, SHA-256 và ZIP triển khai (`kingdesk-server.exe`, `webapp/`, `Test-KingDeskWeb.ps1`). Giữ gói này ngoài GitHub. |
 
-Bản v0.2.0 phát hành MSI Windows x64 chưa ký số và ZIP Web. EXE rời chỉ có khi tự build hoặc tạo gói ký số riêng.
+Bản v0.2.1 phát hành MSI Windows x64 chưa ký số và ZIP Web. EXE rời chỉ có khi tự build hoặc tạo gói ký số riêng.
 
 ## Sử dụng, kiểm tra và cập nhật
 
@@ -26,8 +26,8 @@ Bản v0.2.0 phát hành MSI Windows x64 chưa ký số và ZIP Web. EXE rời c
 4. **Kết nối** — Trên máy đích, bật chia sẻ và chỉ gửi ID cùng mật khẩu phiên cho người được phép. Trên máy điều khiển, mở Desktop hoặc giao diện web và kết nối cùng máy chủ.
 
 ```powershell
-Get-FileHash .\kingdesk-setup-0.2.0.msi -Algorithm SHA256
-Get-AuthenticodeSignature .\kingdesk-setup-0.2.0.msi | Format-List Status, StatusMessage, SignerCertificate, TimeStamperCertificate
+Get-FileHash .\kingdesk-setup-0.2.1.msi -Algorithm SHA256
+Get-AuthenticodeSignature .\kingdesk-setup-0.2.1.msi | Format-List Status, StatusMessage, SignerCertificate, TimeStamperCertificate
 ```
 
 **VPS Windows** — Giải nén lớp ngoài của gói bàn giao, đọc hướng dẫn rồi kiểm tra SHA-256 của ZIP bên trong trước khi giải nén tiếp. Dùng thư mục riêng cho bản mới, giữ bản cũ để phục hồi. Với gói này, dùng `http://127.0.0.1:9091` và làm theo [hướng dẫn Cloudflare Tunnel trong kho nguồn](https://github.com/NguyenKieuVuong/kingdesk/blob/master/deploy/windows-server/CLOUDFLARE.md). Tránh chạy script cũ `install_vps.ps1` dùng cổng 9090.
@@ -36,7 +36,7 @@ Get-AuthenticodeSignature .\kingdesk-setup-0.2.0.msi | Format-List Status, Statu
 
 ### Mở KingDesk Desktop trên Windows và VPS qua Remote Desktop
 
-Trong bản Windows x64 v0.2.0, mở **KingDesk** từ Start sau khi cài MSI. Desktop chọn cách hiển thị khi khởi động. Chế độ `auto` dùng DirectX 12 cho phiên Remote Desktop hoặc phiên Windows khác với phiên đang gắn với màn hình vật lý. Tại màn hình vật lý, ứng dụng tiếp tục dùng OpenGL. Trên VPS không có GPU, DirectX 12 có thể dùng bộ dựng hình phần mềm WARP của Windows nếu có sẵn.
+Trong bản Windows x64 v0.2.1, mở **KingDesk** từ Start Menu hoặc biểu tượng Desktop sau khi cài MSI. Desktop chọn cách hiển thị khi khởi động. Chế độ `auto` dùng DirectX 12 cho phiên Remote Desktop hoặc phiên Windows khác với phiên đang gắn với màn hình vật lý. Tại màn hình vật lý, ứng dụng tiếp tục dùng OpenGL. Trên VPS không có GPU, DirectX 12 có thể dùng bộ dựng hình phần mềm WARP của Windows nếu có sẵn.
 
 Nếu khởi tạo giao diện thất bại và KingDesk hiện thông báo lỗi, đóng ứng dụng rồi thử một trong hai lệnh PowerShell sau để chọn thủ công cho lần mở đó.
 
@@ -76,7 +76,7 @@ Trong phiên Điều khiển, mở **Chuột → Hiện chuột ảo**. Rê như
 
 Chuột ảo đã được kiểm tra trên trình duyệt tự động và MuMu Android 15 với Chromium 110. Máy đích mô phỏng nhận đủ 25 ca, gồm 20 lần kéo thả. Chưa xác nhận cảm giác sử dụng trên điện thoại Android và iPhone thật.
 
-### Xem hình và khôi phục kết nối trong v0.2.0
+### Xem hình và khôi phục kết nối trong v0.2.1
 
 - Desktop kiểm tra đủ dữ liệu hình, kể cả nét mảnh. Nếu đường gửi bận, bộ chụp chờ chỗ trống trước khi mã hóa ảnh tiếp theo. Để thử giảm nhịp khi hàng đợi nghẽn trên Windows, đặt `$env:KINGDESK_ADAPTIVE_FPS='1'` trong PowerShell rồi mở Desktop từ chính cửa sổ đó. Mặc định ứng dụng giữ cấu hình thủ công. Bỏ biến bằng `Remove-Item Env:KINGDESK_ADAPTIVE_FPS` rồi mở lại ứng dụng để quay về mặc định.
 - Trên Web, bấm chỉ số FPS để xem thêm lưu lượng JPEG và thời gian giải mã, vẽ cục bộ. FPS thấp trên màn hình tĩnh có thể là bình thường. Độ trễ khứ hồi (RTT) khác với thời gian từ thao tác đến khi ảnh đổi.
@@ -106,6 +106,8 @@ KingDesk Desktop kiểm tra [bản phát hành công khai](https://github.com/Ng
 - **Xem cập nhật** mở ghi chú của bản mới trong **Bảo mật & cập nhật → Cập nhật**. Bạn có thể mở mục này trực tiếp bất cứ lúc nào.
 - **Để sau** ẩn thông báo của riêng phiên bản đó đến khi mở lại ứng dụng. Nếu có phiên bản mới hơn nữa, KingDesk vẫn thông báo.
 - Kiểm tra nền chỉ đọc thông tin phát hành. Nếu gặp lỗi mạng, ứng dụng thử lại sau 30 phút. Bản nháp, bản thử nghiệm, commit mới trên GitHub và các gói cùng số phiên bản không kích hoạt thông báo. Bạn chủ động bấm nút để tải MSI hoặc cập nhật mã nguồn.
+
+Từ bản MSI v0.2.1 trở đi, khi cài mới hoặc nâng cấp bằng giao diện đầy đủ, gói tạo lối tắt trong Start Menu và trên Desktop dùng chung, đồng thời hiển thị màn hình cài đặt thành công bằng tiếng Việt. Chọn **Mở KingDesk ngay** rồi bấm **Hoàn tất** để khởi chạy ứng dụng; ô này mặc định bỏ chọn. Cài im lặng, sửa chữa và gỡ cài đặt không tự mở KingDesk, và khi gỡ Windows Installer sẽ xóa cả hai lối tắt do gói tạo. Lưu ý: tùy chọn **Mở KingDesk ngay** chưa được xác minh cho cài mới và nâng cấp trên tài khoản chuẩn Windows x64 với UAC mặc định; nếu ứng dụng không tự mở, hãy mở KingDesk từ Start Menu hoặc Desktop. MSI công khai 0.2.0 trước đó chỉ có lối tắt Start Menu và chưa có màn hình hoàn tất này.
 
 **Chọn cách cập nhật**
 
@@ -167,7 +169,7 @@ cargo build --locked --release --workspace --bin kingdesk --bin kingdesk-server
 .\scripts\build_windows.ps1
 ```
 
-Script in cảnh báo chưa ký, build lại `webapp/`, chạy `cargo clippy`, `cargo test`, biên dịch release, chép `kingdesk.exe` và `kingdesk-server.exe` sang thư mục staging trong `target/` (giữ nguyên `target/release/` và không ký tại đó), dựng `dist/kingdesk-setup-0.2.0.msi` qua `wix/main.wxs`, đối chiếu SHA-256 từng tệp payload bằng `scripts/verify_windows_msi.ps1`, rồi ghi `dist/checksums.txt`. Script Windows không tự tạo ZIP web riêng.
+Script in cảnh báo chưa ký, build lại `webapp/`, chạy `cargo clippy`, `cargo test`, biên dịch release, chép `kingdesk.exe` và `kingdesk-server.exe` sang thư mục staging trong `target/` (giữ nguyên `target/release/` và không ký tại đó), dựng `dist/kingdesk-setup-0.2.1.msi` qua `wix/main.wxs`, đối chiếu SHA-256 từng tệp payload bằng `scripts/verify_windows_msi.ps1`, rồi ghi `dist/checksums.txt`. Script Windows không tự tạo ZIP web riêng.
 
 **Chế độ tùy chọn có ký số Authenticode (SHA-256 + RFC 3161 HTTPS)**
 
@@ -180,7 +182,7 @@ $timestampUrl = 'https://timestamp.example.com'
 ```
 
 - Chứng thư phải có sẵn trong `Cert:\CurrentUser\My` kèm khóa riêng. Có thể truyền thêm `-SignToolPath` nếu cần.
-- Script ký và kiểm tra cả `kingdesk.exe` lẫn `kingdesk-server.exe` ở staging trước khi chạy WiX, ký MSI sau WiX, kiểm tra lại payload của gói MSI đã ký, rồi mới xuất `dist/signed/kingdesk-setup-0.2.0.msi`, EXE ký rời `dist/signed/kingdesk-0.2.0-windows-x64.exe` và ghi `dist/signed/checksums.txt` sau cùng.
+- Script ký và kiểm tra cả `kingdesk.exe` lẫn `kingdesk-server.exe` ở staging trước khi chạy WiX, ký MSI sau WiX, kiểm tra lại payload của gói MSI đã ký, rồi mới xuất `dist/signed/kingdesk-setup-0.2.1.msi`, EXE ký rời `dist/signed/kingdesk-0.2.1-windows-x64.exe` và ghi `dist/signed/checksums.txt` sau cùng.
 - Nếu thiếu tham số, sai chứng thư/URL hoặc lỗi ký/xác minh, script dừng ngay, không hạ xuống bản chưa ký và không thay tệp cũ.
 
 **Kiểm thử script PowerShell (ngoại tuyến)**
