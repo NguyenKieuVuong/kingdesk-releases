@@ -1,5 +1,20 @@
 # Changelog — KingDesk
 
+## [Version 0.2.2] - 2026-12-20: Giao diện màn hình hoàn tất MSI mới kèm biểu tượng và nút thao tác trực tiếp
+
+### Thay đổi
+
+- Thiết kế lại màn hình hoàn tất của bộ cài Windows x64 MSI: bổ sung biểu tượng **KingDesk** 48 px (`wix/kingdesk-48.ico`), tiêu đề gọn rõ cùng gợi ý mở lại ứng dụng từ Desktop hoặc menu Start.
+- Thay ô đánh dấu cũ bằng hai nút trực tiếp **Đóng** (nút mặc định khi nhấn Enter, cùng Esc và nút × đều đóng an toàn không mở ứng dụng) và **Mở KingDesk** (chỉ khởi chạy khi bấm trực tiếp sau cài mới hoặc nâng cấp bằng giao diện đầy đủ).
+- Cập nhật kiểm tra tĩnh gói MSI (`scripts/verify_windows_msi.ps1`) cho hai lối tắt, biểu tượng nhúng, hộp thoại hoàn tất mới và điều kiện nút mở; đồng bộ phiên bản `0.2.2` cho Desktop, máy chủ chuyển tiếp và gói Web Controller.
+
+### Hướng dẫn cập nhật
+
+1. Tải `checksums.txt` và gói cần dùng cùng phiên bản `0.2.2`. Chạy `Get-FileHash .\kingdesk-setup-0.2.2.msi -Algorithm SHA256` hoặc `Get-FileHash .\kingdesk-webapp-0.2.2.zip -Algorithm SHA256` trong PowerShell và đối chiếu đúng dòng tên tệp. Dừng ngay nếu sai mã băm. `CHANGELOG.md` lưu lịch sử cập nhật.
+2. Windows x64 — Đóng hẳn KingDesk ở khay hệ thống rồi chạy `kingdesk-setup-0.2.2.msi`. Sau khi cài mới hoặc nâng cấp bằng giao diện đầy đủ, đợi màn hình hoàn tất hiện hai nút **Đóng** (mặc định) và **Mở KingDesk**; bấm **Mở KingDesk** để chạy ngay hoặc mở từ Start Menu / biểu tượng Desktop nếu cần. MSI gồm Desktop, server và Web, **chưa ký số** (Windows SmartScreen có thể cảnh báo). Bản này không phát hành EXE rời; người tự build có thể chạy trực tiếp `target\release\kingdesk.exe`.
+3. Web/VPS — `kingdesk-webapp-0.2.2.zip` chỉ chứa giao diện web. Nếu đang dùng bản Web v0.2.1 ổn định thì không bắt buộc nâng cấp; khi cần đồng bộ bản mới, giải nén vào thư mục mới, trỏ `--web-dir` đến đó và giữ bản cũ để quay lui. Quản trị viên VPS dùng gói bàn giao riêng khi thay máy chủ. Khởi động lại server sẽ ngắt phiên đang mở.
+4. Giới hạn — MSI và EXE bên trong chưa ký số. Nút **Mở KingDesk** từ bộ cài vẫn chưa được xác minh cho cài mới và nâng cấp trên tài khoản chuẩn Windows x64 với UAC mặc định (`KD-26`); nếu ứng dụng không tự mở sau khi bấm, hãy mở KingDesk từ Start Menu hoặc Desktop. Chưa xác nhận cảm ứng trên điện thoại Android và iPhone thật, điều khiển hai máy qua tunnel sau khi khởi động lại VPS, hoặc hoạt động khi ngắt RDP. Đường truyền hiện dùng JPEG qua WebSocket.
+
 ## [Version 0.2.1] - 2026-12-19: Lối tắt Desktop, màn hình hoàn tất và tùy chọn mở ứng dụng cho MSI
 
 ### Thay đổi
