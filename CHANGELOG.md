@@ -1,5 +1,21 @@
 # Changelog — KingDesk
 
+## [Version 0.2.3] - 2026-12-21: Trạng thái thiết bị ngoài phiên, đồng bộ clipboard văn bản hai chiều, thông số phiên và hoàn tất MSI gọn
+
+### Thay đổi
+
+- **Trạng thái thiết bị ngoài phiên (Desktop Compact & Web)**: hiển thị chấm trạng thái kiểu DeskIn (xanh cho **Trực tuyến** / **Đang kết nối**, xám đặc cho **Ngoại tuyến**, vòng tròn rỗng cho **Chưa rõ**), bộ đếm `online/tổng trực tuyến` và khung chi tiết máy đang chọn. Máy đích cấp token 256-bit sau khi xác thực phiên **Điều khiển** hoặc **Chỉ xem** thành công và chỉ đăng ký mã băm SHA-256 tách miền lên máy chủ qua `RegisterPresenceWatcher`; tra cứu theo từng máy chủ qua `POST /api/presence/query` và tự dự phòng **Chưa rõ** khi chưa xác thực, lỗi mạng, máy chủ khởi động lại hoặc máy chủ cũ chưa hỗ trợ.
+- **Đồng bộ clipboard văn bản hai chiều**: trên Windows, **clipboard văn bản tự đồng bộ hai chiều khi đang ở chế độ Điều khiển** (kể cả từ ứng dụng khác khi thu nhỏ KingDesk; tối đa 256 KiB UTF-8 mỗi lần, không đồng bộ ảnh/tệp, không tự gửi nội dung có sẵn lúc mới kết nối; tắt hoàn toàn trong Chỉ xem, Truyền tệp và thao tác nguồn). Trên Web, nhấn **Ctrl+V** trong vùng điều khiển để gửi và dán; giữ trang ở phía trước để nhận từ máy đích hoặc dùng nút **Sao chép từ máy đích**.
+- **Thanh công cụ thu gọn & bảng Thông số phiên**: giảm chiều cao thanh phiên trên Desktop và Web (giữ gọn hai hàng trên màn hình hẹp 320 px), hiển thị vạch tín hiệu và độ trễ (ms); rê chuột hoặc bấm vào chỉ số để mở bảng **Thông số phiên** (trạng thái đường truyền, RTT, FPS, độ phân giải, lưu lượng, thời gian giải mã, khung bỏ qua).
+- **Cửa sổ hoàn tất MSI gọn độc lập**: sau khi cài mới bằng giao diện đầy đủ, gói MSI gọi `kingdesk.exe --install-complete` để mở cửa sổ hoàn tất độc lập theo giao diện Sáng/Tối của Windows kèm biểu tượng KingDesk và hai nút **Đóng** (mặc định với Enter/Esc/×) và **Mở KingDesk** (có hộp thoại dự phòng nếu lỗi đồ họa). Đồng bộ phiên bản `0.2.3` cho Desktop, máy chủ chuyển tiếp và gói Web Controller.
+
+### Hướng dẫn cập nhật
+
+1. Tải `checksums.txt` và gói cần dùng cùng phiên bản `0.2.3`. Chạy `Get-FileHash .\kingdesk-setup-0.2.3.msi -Algorithm SHA256` hoặc `Get-FileHash .\kingdesk-webapp-0.2.3.zip -Algorithm SHA256` trong PowerShell và đối chiếu đúng dòng tên tệp. Dừng ngay nếu sai mã băm. `CHANGELOG.md` lưu lịch sử cập nhật.
+2. Windows x64 — Đóng hẳn KingDesk ở khay hệ thống rồi chạy `kingdesk-setup-0.2.3.msi`. MSI gồm Desktop, server và Web, **chưa ký số** (Windows SmartScreen có thể cảnh báo). Bản này không phát hành EXE rời; người tự build có thể chạy trực tiếp `target\release\kingdesk.exe`. Để dùng đồng bộ clipboard văn bản tự động hai chiều khi đang **Điều khiển** trên Windows, cần cập nhật KingDesk Desktop trên cả hai máy và tránh sao chép mật khẩu hoặc mã xác thực trong phiên.
+3. Web & Máy chủ / VPS — `kingdesk-webapp-0.2.3.zip` chỉ chứa giao diện web; giải nén vào thư mục mới, trỏ `--web-dir` đến đó và giữ bản cũ để quay lui. **Lưu ý quan trọng**: tính năng **trạng thái thiết bị ngoài phiên** (`POST /api/presence/query`, `RegisterPresenceWatcher`) **cần máy chủ chuyển tiếp `kingdesk-server` bản mới (v0.2.3)**; nếu vẫn dùng máy chủ cũ chưa nâng cấp, Desktop và Web sẽ giữ trạng thái **Chưa rõ** an toàn. Quản trị viên VPS dùng gói bàn giao riêng khi cập nhật máy chủ; khởi động lại server sẽ ngắt phiên đang mở và xóa danh sách theo dõi trạng thái trong RAM (cần xác thực lại phiên mới).
+4. Giới hạn — MSI và EXE bên trong **chưa ký số**. Các tính năng mới đã kiểm thử tự động cục bộ và với máy đích mô phỏng, **chưa kiểm thử thực tế trên hai máy Windows thật** (bao gồm đồng bộ clipboard hai chiều, trạng thái thiết bị ngoài phiên và điều khiển qua tunnel sau khi khởi động lại VPS). Cửa sổ hoàn tất MSI và nút **Mở KingDesk** **chưa được xác minh cho cài mới và nâng cấp trên tài khoản chuẩn Windows x64 với UAC mặc định** (`KD-26`); nếu ứng dụng không tự mở sau khi bấm, hãy mở KingDesk từ Start Menu hoặc biểu tượng Desktop. Chưa xác nhận cảm ứng trên điện thoại Android và iPhone thật hoặc hoạt động khi ngắt RDP. Đường truyền hiện dùng JPEG qua WebSocket.
+
 ## [Version 0.2.2] - 2026-12-20: Giao diện màn hình hoàn tất MSI mới kèm biểu tượng và nút thao tác trực tiếp
 
 ### Thay đổi

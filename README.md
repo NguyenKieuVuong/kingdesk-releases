@@ -10,13 +10,13 @@ Các đường dẫn dưới đây nằm trên máy đóng gói. Khi có bản c
 
 | Nhu cầu | Tệp (theo `-OutDir`, mặc định `dist/`) | Tình trạng ký số & nội dung |
 |---|---|---|
-| Cài ứng dụng trên Windows x64 (MSI) | `<OutDir>/kingdesk-setup-0.2.2.msi` (mặc định `dist/kingdesk-setup-0.2.2.msi`) | Gồm Desktop, server, `webapp/`, `LICENSE` cùng lối tắt trong Start Menu và trên Desktop dùng chung (`C:\Program Files\KingDesk`). Bản build mặc định và trên GitHub Actions là preview **chưa ký số**. Chỉ bản build kèm `-Sign` mới được ký Authenticode SHA-256 + RFC 3161. |
-| Chạy Desktop trực tiếp (EXE đã ký rời) | `<OutDir>/kingdesk-0.2.2-windows-x64.exe` (ví dụ `dist/signed/kingdesk-0.2.2-windows-x64.exe`) | Chỉ tạo khi build với `-Sign`. Bản sao đã ký từ thư mục staging, có SHA-256 trong `<OutDir>/checksums.txt`, chạy trực tiếp không tạo lối tắt. |
+| Cài ứng dụng trên Windows x64 (MSI) | `<OutDir>/kingdesk-setup-0.2.3.msi` (mặc định `dist/kingdesk-setup-0.2.3.msi`) | Gồm Desktop, server, `webapp/`, `LICENSE` cùng lối tắt trong Start Menu và trên Desktop dùng chung (`C:\Program Files\KingDesk`). Bản build mặc định và trên GitHub Actions là preview **chưa ký số**. Chỉ bản build kèm `-Sign` mới được ký Authenticode SHA-256 + RFC 3161. |
+| Chạy Desktop trực tiếp (EXE đã ký rời) | `<OutDir>/kingdesk-0.2.3-windows-x64.exe` (ví dụ `dist/signed/kingdesk-0.2.3-windows-x64.exe`) | Chỉ tạo khi build với `-Sign`. Bản sao đã ký từ thư mục staging, có SHA-256 trong `<OutDir>/checksums.txt`, chạy trực tiếp không tạo lối tắt. |
 | Chạy Desktop từ máy build | `target/release/kingdesk.exe` | Chạy trực tiếp, không tạo lối tắt. Script đóng gói giữ nguyên bản biên dịch tại `target/release` và không ký tại đó. |
-| Cập nhật riêng giao diện web | `dist/kingdesk-webapp-0.2.2.zip` | HTML, JS, CSS và hình ảnh. Cần máy chủ để phục vụ giao diện và kết nối. |
+| Cập nhật riêng giao diện web | `dist/kingdesk-webapp-0.2.3.zip` | HTML, JS, CSS và hình ảnh. Cần máy chủ để phục vụ giao diện và kết nối. |
 | Bàn giao cho quản trị viên VPS Windows x64 | `dist/hermes-*/KingDesk-Hermes-VPS-*.zip` | Gói riêng chứa hướng dẫn, SHA-256 và ZIP triển khai (`kingdesk-server.exe`, `webapp/`, `Test-KingDeskWeb.ps1`). Giữ gói này ngoài GitHub. |
 
-Bản v0.2.2 phát hành MSI Windows x64 chưa ký số và ZIP Web. EXE rời chỉ có khi tự build hoặc tạo gói ký số riêng.
+Bản v0.2.3 phát hành MSI Windows x64 chưa ký số và ZIP Web. EXE rời chỉ có khi tự build hoặc tạo gói ký số riêng.
 
 ## Sử dụng, kiểm tra và cập nhật
 
@@ -26,8 +26,8 @@ Bản v0.2.2 phát hành MSI Windows x64 chưa ký số và ZIP Web. EXE rời c
 4. **Kết nối** — Trên máy đích, bật chia sẻ và chỉ gửi ID cùng mật khẩu phiên cho người được phép. Trên máy điều khiển, mở Desktop hoặc giao diện web và kết nối cùng máy chủ.
 
 ```powershell
-Get-FileHash .\kingdesk-setup-0.2.2.msi -Algorithm SHA256
-Get-AuthenticodeSignature .\kingdesk-setup-0.2.2.msi | Format-List Status, StatusMessage, SignerCertificate, TimeStamperCertificate
+Get-FileHash .\kingdesk-setup-0.2.3.msi -Algorithm SHA256
+Get-AuthenticodeSignature .\kingdesk-setup-0.2.3.msi | Format-List Status, StatusMessage, SignerCertificate, TimeStamperCertificate
 ```
 
 **VPS Windows** — Giải nén lớp ngoài của gói bàn giao, đọc hướng dẫn rồi kiểm tra SHA-256 của ZIP bên trong trước khi giải nén tiếp. Dùng thư mục riêng cho bản mới, giữ bản cũ để phục hồi. Với gói này, dùng `http://127.0.0.1:9091` và làm theo [hướng dẫn Cloudflare Tunnel trong kho nguồn](https://github.com/NguyenKieuVuong/kingdesk/blob/master/deploy/windows-server/CLOUDFLARE.md). Tránh chạy script cũ `install_vps.ps1` dùng cổng 9090.
@@ -36,7 +36,7 @@ Get-AuthenticodeSignature .\kingdesk-setup-0.2.2.msi | Format-List Status, Statu
 
 ### Mở KingDesk Desktop trên Windows và VPS qua Remote Desktop
 
-Trong bản Windows x64 v0.2.2, mở **KingDesk** từ Start Menu hoặc biểu tượng Desktop sau khi cài MSI. Desktop chọn cách hiển thị khi khởi động. Chế độ `auto` dùng DirectX 12 cho phiên Remote Desktop hoặc phiên Windows khác với phiên đang gắn với màn hình vật lý. Tại màn hình vật lý, ứng dụng tiếp tục dùng OpenGL. Trên VPS không có GPU, DirectX 12 có thể dùng bộ dựng hình phần mềm WARP của Windows nếu có sẵn.
+Trong bản Windows x64 v0.2.3, mở **KingDesk** từ Start Menu hoặc biểu tượng Desktop sau khi cài MSI. Desktop chọn cách hiển thị khi khởi động. Chế độ `auto` dùng DirectX 12 cho phiên Remote Desktop hoặc phiên Windows khác với phiên đang gắn với màn hình vật lý. Tại màn hình vật lý, ứng dụng tiếp tục dùng OpenGL. Trên VPS không có GPU, DirectX 12 có thể dùng bộ dựng hình phần mềm WARP của Windows nếu có sẵn.
 
 Nếu khởi tạo giao diện thất bại và KingDesk hiện thông báo lỗi, đóng ứng dụng rồi thử một trong hai lệnh PowerShell sau để chọn thủ công cho lần mở đó.
 
@@ -49,12 +49,23 @@ Nếu khởi tạo giao diện thất bại và KingDesk hiện thông báo lỗ
 
 Bản sửa giao diện chỉ cần cập nhật Desktop trên máy đích. Máy chủ chuyển tiếp và Web Controller đang hoạt động có thể giữ nguyên. Việc mở được Desktop trong phiên RDP không bảo đảm tiếp tục chụp được hình khi khóa Windows hoặc ngắt RDP.
 
-### Danh sách thiết bị trong Desktop
+### Danh sách thiết bị trong Desktop và Web
 
-- **Đã lưu** và **Gần đây** là hai danh sách độc lập trên máy này. KingDesk nhận diện từng máy theo cặp máy chủ và ID, vì vậy cùng một ID trên hai máy chủ vẫn là hai mục. Chọn một dòng không tự kết nối. Nút **Điều khiển** điền máy chủ và ID, rồi đưa con trỏ tới ô mật khẩu.
-- **Gần đây** chỉ ghi khi kết nối điều khiển thành công, tối đa 12 mục; trang Kết nối hiển thị tối đa 6 mục. Các mục hợp lệ từ danh sách cũ xuất hiện trong **Đã lưu**, không được tính là kết nối mới. Trạng thái trực tuyến hiển thị **Chưa rõ** khi chưa có dữ liệu riêng được phép xem.
+- **Đã lưu** và **Gần đây** là hai danh sách độc lập trên Desktop (trên Web lưu **Gần đây** trong `localStorage`). KingDesk nhận diện từng máy theo cặp **máy chủ và ID**, vì vậy cùng một ID trên hai máy chủ vẫn là hai mục riêng. Chọn một dòng không tự kết nối; bấm điền nhanh sẽ đưa con trỏ tới ô mật khẩu.
+- **Gần đây** chỉ ghi khi kết nối thành công (Desktop tối đa 12 mục, trang Kết nối xem trước tối đa 6 mục; Web tối đa 8 mục). Các mục hợp lệ từ danh sách cũ trên Desktop xuất hiện trong **Đã lưu**, không được tính là kết nối mới.
+- **Trạng thái máy (Desktop Compact & Web)** hiển thị theo kiểu DeskIn với chấm trạng thái ở góc biểu tượng (xanh cho **Trực tuyến** / **Đang kết nối**, xám đặc cho **Ngoại tuyến**, vòng tròn rỗng cho **Chưa rõ**), bộ đếm `online/tổng trực tuyến` và khung chi tiết máy đang chọn (ID, máy chủ đầy đủ và giải thích trạng thái).
+- **Cập nhật ngoài phiên & quyền riêng tư**: sau khi xác thực phiên **Điều khiển** hoặc **Chỉ xem** thành công trên máy chủ có hỗ trợ (`supports_presence_watch`), máy đích cấp một token ngẫu nhiên 256-bit cho controller và chỉ đăng ký mã băm tách miền (`SHA-256`) lên máy chủ qua `RegisterPresenceWatcher`. Desktop và Web chỉ tra cứu các máy đã có token thông qua `POST /api/presence/query` (nhóm theo từng máy chủ, lưu token tách biệt trong `presence_tokens.json` trên Desktop và `kingdesk_presence_tokens_v1` trên Web). Máy chủ không công khai danh bạ và luôn trả `unknown` cho ID tùy ý hoặc sai token.
+- **Dự phòng an toàn**: nếu chưa từng xác thực, thiếu token, lỗi mạng, quá hạn dữ liệu, máy chủ khởi động lại hoặc máy chủ cũ chưa hỗ trợ, ứng dụng hiển thị **Chưa rõ** thay vì suy ra **Ngoại tuyến**. Chế độ trong phiên (chỉ báo trực tuyến khi chủ máy đồng ý lúc chia sẻ) và quyền xác thực hiện tại được giữ nguyên.
 
-Trực tuyến chỉ được xác nhận trong phiên Điều khiển hoặc Chỉ xem khi chủ máy chọn chia sẻ trạng thái lúc cấp phiên và tín hiệu vẫn còn hiệu lực. Nhãn hiện ngay trong trình xem. Nếu thu hồi, ngắt phiên hoặc không có xác nhận mới, ứng dụng hiển thị **Chưa rõ**, không suy ra máy đã ngoại tuyến và không dò toàn bộ danh bạ.
+### Sao chép văn bản giữa hai máy
+
+Từ bản v0.2.3, tính năng đồng bộ clipboard văn bản hai chiều yêu cầu dùng KingDesk Desktop đã cập nhật trên cả hai máy Windows. Mở phiên **Điều khiển** và đợi màn hình sẵn sàng. Sao chép văn bản bằng **Ctrl+C** ở một máy rồi **Ctrl+V** ở máy kia. Để dùng phím tắt trên máy đích, đặt con trỏ trong vùng hình ảnh điều khiển. Ô gửi thủ công vẫn dùng được.
+
+Windows tự đồng bộ văn bản mới sao chép, kể cả từ ứng dụng khác khi thu nhỏ KingDesk. Nội dung có sẵn lúc kết nối chỉ được gửi khi bạn chủ động dán hoặc gửi. Dữ liệu đi qua phiên mã hóa đầu cuối. Không sao chép mật khẩu hoặc mã xác thực khi đang điều khiển. Ngắt phiên để ngừng chia sẻ. Nội dung đã nhận vẫn còn trong clipboard của máy nhận.
+
+Trên Web, bấm vào màn hình điều khiển rồi nhấn **Ctrl+V** để gửi và dán văn bản từ máy đang dùng. Trình duyệt không tự đọc clipboard nền. Khi sao chép từ máy đích, giữ trang điều khiển ở phía trước và cho phép ghi clipboard trên HTTPS. Nếu trình duyệt chặn, mở **Sao chép từ máy đích** rồi nhấn **Ctrl+C**.
+
+Chỉ hỗ trợ văn bản thuần tối đa 256 KiB UTF-8 mỗi lần. Hình ảnh, định dạng và tệp không đồng bộ. Chế độ Chỉ xem, Truyền tệp và phiên thao tác nguồn không chia sẻ clipboard.
 
 ### Chế độ Chỉ xem trên Desktop và Web
 
@@ -76,12 +87,12 @@ Trong phiên Điều khiển, mở **Chuột → Hiện chuột ảo**. Rê như
 
 Chuột ảo đã được kiểm tra trên trình duyệt tự động và MuMu Android 15 với Chromium 110. Máy đích mô phỏng nhận đủ 25 ca, gồm 20 lần kéo thả. Chưa xác nhận cảm giác sử dụng trên điện thoại Android và iPhone thật.
 
-### Xem hình và khôi phục kết nối trong v0.2.2
+### Xem hình và khôi phục kết nối trong v0.2.3
 
 - Desktop kiểm tra đủ dữ liệu hình, kể cả nét mảnh. Nếu đường gửi bận, bộ chụp chờ chỗ trống trước khi mã hóa ảnh tiếp theo. Để thử giảm nhịp khi hàng đợi nghẽn trên Windows, đặt `$env:KINGDESK_ADAPTIVE_FPS='1'` trong PowerShell rồi mở Desktop từ chính cửa sổ đó. Mặc định ứng dụng giữ cấu hình thủ công. Bỏ biến bằng `Remove-Item Env:KINGDESK_ADAPTIVE_FPS` rồi mở lại ứng dụng để quay về mặc định.
-- Trên Web, bấm chỉ số FPS để xem thêm lưu lượng JPEG và thời gian giải mã, vẽ cục bộ. FPS thấp trên màn hình tĩnh có thể là bình thường. Độ trễ khứ hồi (RTT) khác với thời gian từ thao tác đến khi ảnh đổi.
+- Trên Web và Desktop từ bản v0.2.3, thanh công cụ hiển thị gọn vạch tín hiệu và độ trễ (ms); rê chuột hoặc bấm vào chỉ số này để mở bảng **Thông số phiên** gồm trạng thái đường truyền, độ trễ, FPS, độ phân giải, lưu lượng, thời gian giải mã ảnh và số khung bỏ qua (bấm ngoài bảng hoặc nhấn Esc để đóng). FPS thấp trên màn hình tĩnh có thể là bình thường. Độ trễ khứ hồi (RTT) khác với thời gian từ thao tác đến khi ảnh đổi.
 - Khi đường truyền đứt bất thường sau xác thực, Desktop thử lại một lần sau 2 giây. Web thử tối đa 3 lần trong cửa sổ 30 giây. Có thể hủy trong lúc chờ. Phiên mới xác thực lại với cùng máy đích. Ngắt chủ động, bị từ chối, truyền tệp hoặc lệnh nguồn không tự thử lại.
-- Để dùng các thay đổi này cần cập nhật Desktop và triển khai lại bản Web mới. Không cần thay đổi dịch vụ chuyển tiếp. Gói Web chỉ chứa giao diện. Các thử nghiệm H.264, WebRTC, âm thanh và màn ảo chưa có trong bản phân phối.
+- Để dùng các thay đổi giao diện và clipboard cần cập nhật Desktop và triển khai lại bản Web mới; để dùng **trạng thái thiết bị ngoài phiên** cần cập nhật thêm máy chủ chuyển tiếp (`kingdesk-server`) hỗ trợ `/api/presence/query`. Gói Web chỉ chứa giao diện. Các thử nghiệm H.264, WebRTC, âm thanh và màn ảo chưa có trong bản phân phối.
 
 ### Khóa máy và thao tác nguồn trong Desktop Windows
 
@@ -107,7 +118,7 @@ KingDesk Desktop kiểm tra [bản phát hành công khai](https://github.com/Ng
 - **Để sau** ẩn thông báo của riêng phiên bản đó đến khi mở lại ứng dụng. Nếu có phiên bản mới hơn nữa, KingDesk vẫn thông báo.
 - Kiểm tra nền chỉ đọc thông tin phát hành. Nếu gặp lỗi mạng, ứng dụng thử lại sau 30 phút. Bản nháp, bản thử nghiệm, commit mới trên GitHub và các gói cùng số phiên bản không kích hoạt thông báo. Bạn chủ động bấm nút để tải MSI hoặc cập nhật mã nguồn.
 
-Từ bản MSI v0.2.2, khi cài mới hoặc nâng cấp bằng giao diện đầy đủ, gói tạo lối tắt trong Start Menu và trên Desktop dùng chung, đồng thời hiển thị màn hình cài đặt thành công bằng tiếng Việt kèm biểu tượng KingDesk và hai nút trực tiếp: chọn **Mở KingDesk** để chạy ứng dụng hoặc **Đóng** để kết thúc cài đặt. Khi hộp thoại vừa hiện, Enter chọn **Đóng**; Esc và nút × cũng đóng cửa sổ mà không mở ứng dụng. Cài im lặng, sửa chữa và gỡ cài đặt không hiện hộp thoại này và không tự mở KingDesk; khi gỡ, Windows Installer xóa cả hai lối tắt do gói tạo. Việc mở ứng dụng từ bộ cài chưa được xác minh cho cài mới và nâng cấp trên tài khoản chuẩn Windows x64 với UAC mặc định; nếu ứng dụng không tự mở, hãy mở KingDesk từ Start Menu hoặc Desktop. Các bản MSI công khai trước đó: bản 0.2.1 dùng ô chọn **Mở KingDesk ngay** cùng nút **Hoàn tất**, còn bản 0.2.0 chỉ có lối tắt Start Menu.
+Từ bản MSI v0.2.3, khi cài mới bằng giao diện đầy đủ thành công, gói tạo lối tắt trong Start Menu và trên Desktop dùng chung, rồi gọi `kingdesk.exe --install-complete` để mở cửa sổ hoàn tất gọn độc lập theo giao diện Sáng/Tối của hệ thống (có hộp thoại thông báo dự phòng nếu khởi tạo đồ họa thất bại), gồm biểu tượng KingDesk và hai nút trực tiếp **Đóng** và **Mở KingDesk**. Khi hộp thoại vừa hiện, Enter chọn **Đóng**; Esc và nút × cũng đóng cửa sổ mà không mở ứng dụng. Cài im lặng, sửa chữa, nâng cấp và gỡ cài đặt không hiện hộp thoại này và không tự mở KingDesk; khi gỡ, Windows Installer xóa cả hai lối tắt do gói tạo. Việc mở ứng dụng từ bộ cài chưa được xác minh cho cài mới và nâng cấp trên tài khoản chuẩn Windows x64 với UAC mặc định; nếu ứng dụng không tự mở, hãy mở KingDesk từ Start Menu hoặc Desktop. Các bản MSI công khai trước đó: bản 0.2.2 dùng hộp thoại MSI nội bộ hai nút **Đóng** / **Mở KingDesk**, bản 0.2.1 dùng ô chọn **Mở KingDesk ngay** cùng nút **Hoàn tất**, còn bản 0.2.0 chỉ có lối tắt Start Menu.
 
 **Chọn cách cập nhật**
 
@@ -121,7 +132,7 @@ Từ bản MSI v0.2.2, khi cài mới hoặc nâng cấp bằng giao diện đ�
 | Đường dẫn | Vai trò |
 |---|---|
 | `apps/desktop/` | Giao diện Desktop, chia sẻ màn hình và điều khiển máy khác. |
-| `server/` | Ghép nối, chuyển tiếp dữ liệu phiên và phục vụ Web Controller, `/api/health`, `/api/ice-config`, `/ws`. |
+| `server/` | Ghép nối, chuyển tiếp dữ liệu phiên và phục vụ Web Controller, `/api/health`, `/api/ice-config`, `/api/presence/query`, `/ws`. |
 | `webapp/` | Giao diện web, xử lý chuột, bàn phím và clipboard. |
 | `crates/` | Giao thức (`protocol`), mã hóa (`crypto`), hình ảnh (`media`), thao tác nhập (`input`) và kiểm tra cập nhật (`updater`). |
 | `wix/main.wxs`, `wix/kingdesk-48.ico`, `logo/` | Cấu hình bộ cài Windows và tài nguyên nhận diện. |
@@ -169,7 +180,7 @@ cargo build --locked --release --workspace --bin kingdesk --bin kingdesk-server
 .\scripts\build_windows.ps1
 ```
 
-Script in cảnh báo chưa ký, build lại `webapp/`, chạy `cargo clippy`, `cargo test`, biên dịch release, chép `kingdesk.exe` và `kingdesk-server.exe` sang thư mục staging trong `target/` (giữ nguyên `target/release/` và không ký tại đó), dựng `dist/kingdesk-setup-0.2.2.msi` qua `wix/main.wxs`, đối chiếu SHA-256 từng tệp payload bằng `scripts/verify_windows_msi.ps1`, rồi ghi `dist/checksums.txt`. Script Windows không tự tạo ZIP web riêng.
+Script in cảnh báo chưa ký, build lại `webapp/`, chạy `cargo clippy`, `cargo test`, biên dịch release, chép `kingdesk.exe` và `kingdesk-server.exe` sang thư mục staging trong `target/` (giữ nguyên `target/release/` và không ký tại đó), dựng `dist/kingdesk-setup-0.2.3.msi` qua `wix/main.wxs`, đối chiếu SHA-256 từng tệp payload bằng `scripts/verify_windows_msi.ps1`, rồi ghi `dist/checksums.txt`. Script Windows không tự tạo ZIP web riêng.
 
 **Chế độ tùy chọn có ký số Authenticode (SHA-256 + RFC 3161 HTTPS)**
 
@@ -182,7 +193,7 @@ $timestampUrl = 'https://timestamp.example.com'
 ```
 
 - Chứng thư phải có sẵn trong `Cert:\CurrentUser\My` kèm khóa riêng. Có thể truyền thêm `-SignToolPath` nếu cần.
-- Script ký và kiểm tra cả `kingdesk.exe` lẫn `kingdesk-server.exe` ở staging trước khi chạy WiX, ký MSI sau WiX, kiểm tra lại payload của gói MSI đã ký, rồi mới xuất `dist/signed/kingdesk-setup-0.2.2.msi`, EXE ký rời `dist/signed/kingdesk-0.2.2-windows-x64.exe` và ghi `dist/signed/checksums.txt` sau cùng.
+- Script ký và kiểm tra cả `kingdesk.exe` lẫn `kingdesk-server.exe` ở staging trước khi chạy WiX, ký MSI sau WiX, kiểm tra lại payload của gói MSI đã ký, rồi mới xuất `dist/signed/kingdesk-setup-0.2.3.msi`, EXE ký rời `dist/signed/kingdesk-0.2.3-windows-x64.exe` và ghi `dist/signed/checksums.txt` sau cùng.
 - Nếu thiếu tham số, sai chứng thư/URL hoặc lỗi ký/xác minh, script dừng ngay, không hạ xuống bản chưa ký và không thay tệp cũ.
 
 **Kiểm thử script PowerShell (ngoại tuyến)**
